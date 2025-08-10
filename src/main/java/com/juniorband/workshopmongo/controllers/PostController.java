@@ -1,9 +1,62 @@
 package com.juniorband.workshopmongo.controllers;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.juniorband.workshopmongo.entities.Post;
+import com.juniorband.workshopmongo.entities.Post;
+import com.juniorband.workshopmongo.entities.Post;
+import com.juniorband.workshopmongo.entities.dtos.PostDTO;
+import com.juniorband.workshopmongo.entities.dtos.PostDTO;
+import com.juniorband.workshopmongo.services.PostService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/posts")
 public class PostController {
+
+    @Autowired
+    private PostService postService;
+
+    @GetMapping
+    public ResponseEntity<List<Post>> findAll() {
+        List<Post> posts = postService.findAll();
+        return ResponseEntity.ok().body(posts);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Post> findById(String id) {
+        Post post = postService.findById(id);
+        return ResponseEntity.ok().body(post);
+    }
+
+    @PostMapping
+    public ResponseEntity<PostDTO> create(@RequestBody PostDTO postDTO) {
+        Post post = postService.fromDTO(postDTO);
+        post = postService.insert(post);
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(post.getId())
+                .toUri();
+        return ResponseEntity.created(uri).build();
+    }
+
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<Void> delete(@RequestParam String id) {
+        postService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<Void> update(@PathVariable String id, @RequestBody PostDTO postDTO) {
+        Post post = postService.fromDTO(postDTO);
+        post.setId(id); // Ensure the ID is set for the update
+        post = postService.update(post);
+        return ResponseEntity.ok().build();
+    }
+
+
 }

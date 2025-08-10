@@ -1,6 +1,8 @@
 package com.juniorband.workshopmongo.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
@@ -18,8 +20,14 @@ public class Comment {
     @Id
     private String id;
     private String text;
+
+    @JsonIgnoreProperties({"posts"})
     private User author;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
     private Instant date;
+
+    @JsonIgnoreProperties({"comments"})
     private Post post;
 
 
