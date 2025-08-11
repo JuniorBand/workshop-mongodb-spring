@@ -10,9 +10,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 @Data
 @NoArgsConstructor
@@ -26,15 +24,19 @@ public class PostDTO {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
     private Instant date;
 
-    private User author;
-    private Set<Comment> comments = new HashSet<>();
+    private AuthorDTO author;
+    private List<Comment> comments = new ArrayList<>();
 
     public PostDTO(Post post) {
         this.id = post.getId();
         this.title = post.getTitle();
         this.body = post.getBody();
         this.author = post.getAuthor();
-        this.date = post.getDate();
+        if (this.date != null) {
+            this.date = post.getDate();
+        } else {
+            this.date = Instant.now(); // Default to current time if date is not set
+        }
         this.comments = post.getComments();
     }
 

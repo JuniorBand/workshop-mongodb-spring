@@ -17,7 +17,7 @@ public class CommentDTO {
 
     private String id;
     private String text;
-    private User author;
+    private AuthorDTO author;
     private Instant date;
     private Post post;
 
@@ -25,7 +25,11 @@ public class CommentDTO {
         this.id = comment.getId();
         this.text = comment.getText();
         this.author = comment.getAuthor();
-        this.date = comment.getDate();
+        if (this.date != null) {
+            this.date = post.getDate();
+        } else {
+            this.date = Instant.now(); // Default to current time if date is not set
+        }
         this.post = comment.getPost();
     }
 

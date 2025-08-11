@@ -3,9 +3,13 @@ package com.juniorband.workshopmongo.entities;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.juniorband.workshopmongo.entities.dtos.AuthorDTO;
+import com.juniorband.workshopmongo.entities.dtos.PostDTO;
+import com.juniorband.workshopmongo.entities.dtos.UserDTO;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
@@ -21,8 +25,8 @@ public class Comment {
     private String id;
     private String text;
 
-    @JsonIgnoreProperties({"posts"})
-    private User author;
+    @JsonIgnoreProperties({"posts", "email"})
+    private AuthorDTO author;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
     private Instant date;
@@ -31,10 +35,13 @@ public class Comment {
     private Post post;
 
 
-    public Comment(String id, String text, User author) {
+    public Comment(String id, String text, AuthorDTO author, Instant date, Post post) {
+        super();
         this.id = id;
         this.text = text;
         this.author = author;
+        this.post = post;
+        this.date = date;
     }
 
     @Override

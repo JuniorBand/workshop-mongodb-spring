@@ -1,13 +1,17 @@
 package com.juniorband.workshopmongo.services;
 
 import com.juniorband.workshopmongo.entities.Comment;
+import com.juniorband.workshopmongo.entities.Post;
+import com.juniorband.workshopmongo.entities.User;
 import com.juniorband.workshopmongo.entities.dtos.CommentDTO;
 import com.juniorband.workshopmongo.repositories.CommentRepository;
 import com.juniorband.workshopmongo.services.exceptions.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CommentService {
@@ -23,13 +27,16 @@ public class CommentService {
     }
 
     public Comment findById(String id) {
-        return commentRepository.findById(id)
-                .orElseThrow(() -> new ObjectNotFoundException("Comment not found with id: " + id));
+        Optional<Comment> comment = commentRepository.findById(id);
+        return comment.orElseThrow(() -> new ObjectNotFoundException("Comment not found with id: " + id));
     }
 
     public Comment insert(Comment comment) {
         // Validate comment and post before inserting the comment
-        return commentRepository.save(comment);
+        Post post = postService.findById(comment.getPost().getId()); // Ensure the author exists
+        post.getComments().add(comment);
+        postService.update(post);
+        return commentRepository.insert(comment);
     }
 
     public void delete(String id) {
@@ -37,8 +44,8 @@ public class CommentService {
     }
 
     public Comment fromDTO(CommentDTO commentDTO) {
-        return new Comment(commentDTO.getId(),
-                commentDTO.getText(), commentDTO.getAuthor());
+        return new Comment(commentDTO.getId(), commentDTO.getText(), commentDTO.getAuthor(),
+                commentDTO.getDate(), commentDTO.getPost());
     }
 
     public Comment update(Comment comment) {
@@ -50,6 +57,8 @@ public class CommentService {
     private void updateData(Comment existingComment, Comment comment) {
         existingComment.setText(comment.getText());
         existingComment.setAuthor(comment.getAuthor());
+        existingComment.setDate(comment.getDate() != null ? comment.getDate() : Instant.now());
+        existingComment.setPost(comment.getPost());
     }
 
 }

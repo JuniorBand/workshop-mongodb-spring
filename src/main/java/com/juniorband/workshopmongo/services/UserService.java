@@ -1,6 +1,6 @@
 package com.juniorband.workshopmongo.services;
 
-import com.juniorband.workshopmongo.entities.User;
+import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.User;
 import com.juniorband.workshopmongo.entities.dtos.UserDTO;
 import com.juniorband.workshopmongo.repositories.UserRepository;
@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -21,14 +22,13 @@ public class UserService {
     }
 
     public User findById(String id) {
-        return userRepository.findById(id)
-                .orElseThrow(() ->
+        Optional<User> user = userRepository.findById(id);
+        return user.orElseThrow(() ->
                         new ObjectNotFoundException("User not found with id: " + id));
     }
 
     public User insert(User user) {
-        // Validate user and post before inserting the user
-        return userRepository.save(user);
+        return userRepository.insert(user);
     }
 
     public void delete(String id) {
@@ -48,5 +48,8 @@ public class UserService {
     private void updateData(User existingUser, User user) {
         existingUser.setName(user.getName());
         existingUser.setEmail(user.getEmail());
+        existingUser.setPosts(user.getPosts());
     }
+
+
 }

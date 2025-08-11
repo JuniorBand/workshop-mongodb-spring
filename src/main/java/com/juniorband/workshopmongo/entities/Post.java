@@ -2,15 +2,16 @@ package com.juniorband.workshopmongo.entities;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.juniorband.workshopmongo.entities.dtos.AuthorDTO;
+import com.juniorband.workshopmongo.entities.dtos.UserDTO;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 @Data
 @NoArgsConstructor
@@ -26,12 +27,13 @@ public class Post {
     private Instant date;
 
     @JsonIgnoreProperties({"posts"})
-    private User author;
+    private AuthorDTO author;
 
     @JsonIgnoreProperties({"post"})
-    private Set<Comment> comments = new HashSet<>();
+    private List<Comment> comments = new ArrayList<>();
 
-    public Post(String id, String title, String body, Instant date, User author) {
+    public Post(String id, String title, String body, Instant date, AuthorDTO author) {
+        super();
         this.id = id;
         this.title = title;
         this.body = body;

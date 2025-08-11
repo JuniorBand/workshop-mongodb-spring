@@ -28,13 +28,13 @@ public class CommentController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Comment> findById(String id) {
+    public ResponseEntity<Comment> findById(@PathVariable String id) {
         Comment comment = commentService.findById(id);
         return ResponseEntity.ok().body(comment);
     }
 
     @PostMapping
-    public ResponseEntity<CommentDTO> create(@RequestBody CommentDTO commentDTO) {
+    public ResponseEntity<CommentDTO> insert(@RequestBody CommentDTO commentDTO) {
         Comment comment = commentService.fromDTO(commentDTO);
         comment = commentService.insert(comment);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()

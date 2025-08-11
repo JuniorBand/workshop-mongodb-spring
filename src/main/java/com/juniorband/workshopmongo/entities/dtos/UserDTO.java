@@ -1,14 +1,14 @@
 package com.juniorband.workshopmongo.entities.dtos;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.User;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 @Data
 @NoArgsConstructor
@@ -18,7 +18,10 @@ public class UserDTO {
     private String id;
     private String name;
     private String email;
-    private Set<Post> posts = new HashSet<>();
+
+    @JsonIgnore
+    @DBRef(lazy = true)
+    private List<Post> posts = new ArrayList<>();
 
     public UserDTO(User user) {
         this.id = user.getId();

@@ -1,6 +1,6 @@
 package com.juniorband.workshopmongo.controllers;
 
-import com.juniorband.workshopmongo.entities.Post;
+import com.juniorband.workshopmongo.entities.*;
 import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.dtos.PostDTO;
@@ -28,13 +28,13 @@ public class PostController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Post> findById(String id) {
+    public ResponseEntity<Post> findById(@PathVariable String id) {
         Post post = postService.findById(id);
         return ResponseEntity.ok().body(post);
     }
 
     @PostMapping
-    public ResponseEntity<PostDTO> create(@RequestBody PostDTO postDTO) {
+    public ResponseEntity<PostDTO> insert(@RequestBody PostDTO postDTO) {
         Post post = postService.fromDTO(postDTO);
         post = postService.insert(post);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -56,6 +56,12 @@ public class PostController {
         post.setId(id); // Ensure the ID is set for the update
         post = postService.update(post);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping(value = "/{id}/comments")
+    public ResponseEntity<List<Comment>> findComments(@PathVariable String id) {
+        Post post = postService.findById(id);
+        return ResponseEntity.ok().body(post.getComments());
     }
 
 
