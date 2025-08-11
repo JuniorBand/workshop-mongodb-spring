@@ -4,6 +4,7 @@ import com.juniorband.workshopmongo.entities.Comment;
 import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.User;
 import com.juniorband.workshopmongo.entities.dtos.AuthorDTO;
+import com.juniorband.workshopmongo.entities.dtos.CommentDTO;
 import com.juniorband.workshopmongo.entities.dtos.PostDTO;
 import com.juniorband.workshopmongo.entities.dtos.AuthorDTO;
 import com.juniorband.workshopmongo.repositories.CommentRepository;
@@ -50,10 +51,10 @@ public class TestConfig implements CommandLineRunner {
 
         postRepository.saveAll(Arrays.asList(post1, post2, post3));
 
-        Comment comment1 = new Comment(null, "Boa viagem!", new AuthorDTO(alex), Instant.parse("2023-10-01T20:00:00Z"), post1);
-        Comment comment2 = new Comment(null, "Aproveite!", new AuthorDTO(alex), Instant.parse("2023-10-01T20:05:00Z"),  post1);
-        Comment comment3 = new Comment(null, "Bom dia!", new AuthorDTO(bob), Instant.parse("2023-10-02T09:20:00Z"),  post2);
-        Comment comment4 = new Comment(null, "Divirta-se!", new AuthorDTO(maria), Instant.parse("2023-10-03T12:05:00Z"), post3);
+        Comment comment1 = new Comment(null, "Boa viagem!", new AuthorDTO(alex), Instant.parse("2023-10-01T20:00:00Z"), new PostDTO(post1));
+        Comment comment2 = new Comment(null, "Aproveite!", new AuthorDTO(alex), Instant.parse("2023-10-01T20:05:00Z"), new PostDTO(post1));
+        Comment comment3 = new Comment(null, "Bom dia!", new AuthorDTO(bob), Instant.parse("2023-10-02T09:20:00Z"), new PostDTO(post2));
+        Comment comment4 = new Comment(null, "Divirta-se!", new AuthorDTO(maria), Instant.parse("2023-10-03T12:05:00Z"), new PostDTO(post3));
 
         commentRepository.saveAll(Arrays.asList(comment1, comment2, comment3, comment4));
 
@@ -67,9 +68,13 @@ public class TestConfig implements CommandLineRunner {
                     .toList());
         }
         for (Post post : posts) {
-            post.getComments().addAll(comments
+            List<Comment> filteredComments = comments
                     .stream().filter(
                             comment -> comment.getPost().getId().equals(post.getId()))
+                    .toList();
+            post.getComments().addAll(filteredComments
+                    .stream().map(
+                            filteredComment -> new CommentDTO(filteredComment))
                     .toList());
         }
         userRepository.saveAll(users);

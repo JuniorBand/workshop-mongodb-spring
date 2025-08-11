@@ -1,6 +1,7 @@
 package com.juniorband.workshopmongo.entities.dtos;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.juniorband.workshopmongo.entities.Comment;
 import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.User;
@@ -24,8 +25,9 @@ public class PostDTO {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
     private Instant date;
 
+    @JsonIgnoreProperties({"posts"})
     private AuthorDTO author;
-    private List<Comment> comments = new ArrayList<>();
+
 
     public PostDTO(Post post) {
         this.id = post.getId();
@@ -37,7 +39,6 @@ public class PostDTO {
         } else {
             this.date = Instant.now(); // Default to current time if date is not set
         }
-        this.comments = post.getComments();
     }
 
     @Override

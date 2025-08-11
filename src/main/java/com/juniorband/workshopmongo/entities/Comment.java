@@ -32,10 +32,10 @@ public class Comment {
     private Instant date;
 
     @JsonIgnoreProperties({"comments"})
-    private Post post;
+    private PostDTO post;
 
 
-    public Comment(String id, String text, AuthorDTO author, Instant date, Post post) {
+    public Comment(String id, String text, AuthorDTO author, Instant date, PostDTO post) {
         super();
         this.id = id;
         this.text = text;

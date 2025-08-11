@@ -34,7 +34,7 @@ public class CommentService {
     public Comment insert(Comment comment) {
         // Validate comment and post before inserting the comment
         Post post = postService.findById(comment.getPost().getId()); // Ensure the author exists
-        post.getComments().add(comment);
+        post.getComments().add(new CommentDTO(comment));
         postService.update(post);
         return commentRepository.insert(comment);
     }

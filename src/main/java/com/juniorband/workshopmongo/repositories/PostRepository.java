@@ -2,13 +2,17 @@ package com.juniorband.workshopmongo.repositories;
 
 import com.juniorband.workshopmongo.entities.Post;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public interface PostRepository extends MongoRepository<Post, String> {
 
-    // Custom query methods can be defined here if needed
-    // For example:
-    // List<Post> findByTitle(String title);
-    // List<Post> findByAuthorId(String authorId);
+    @Query("{ 'title': { $regex: ?0, $options: 'i' } }")
+    List<Post> searchTitle(String text);
+
+    List<Post> findByTitleContainingIgnoreCase(String text);
+
 }

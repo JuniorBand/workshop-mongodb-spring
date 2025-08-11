@@ -3,6 +3,7 @@ package com.juniorband.workshopmongo.entities;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.juniorband.workshopmongo.entities.dtos.AuthorDTO;
+import com.juniorband.workshopmongo.entities.dtos.CommentDTO;
 import com.juniorband.workshopmongo.entities.dtos.UserDTO;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -29,8 +30,7 @@ public class Post {
     @JsonIgnoreProperties({"posts"})
     private AuthorDTO author;
 
-    @JsonIgnoreProperties({"post"})
-    private List<Comment> comments = new ArrayList<>();
+    private List<CommentDTO> comments = new ArrayList<>();
 
     public Post(String id, String title, String body, Instant date, AuthorDTO author) {
         super();

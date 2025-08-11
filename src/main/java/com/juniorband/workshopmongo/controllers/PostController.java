@@ -1,11 +1,14 @@
 package com.juniorband.workshopmongo.controllers;
 
+import com.juniorband.workshopmongo.controllers.util.URL;
 import com.juniorband.workshopmongo.entities.*;
 import com.juniorband.workshopmongo.entities.Post;
 import com.juniorband.workshopmongo.entities.Post;
+import com.juniorband.workshopmongo.entities.dtos.CommentDTO;
 import com.juniorband.workshopmongo.entities.dtos.PostDTO;
 import com.juniorband.workshopmongo.entities.dtos.PostDTO;
 import com.juniorband.workshopmongo.services.PostService;
+import jakarta.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,8 +32,15 @@ public class PostController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Post> findById(@PathVariable String id) {
-        Post post = postService.findById(id);
+            Post post = postService.findById(id);
         return ResponseEntity.ok().body(post);
+    }
+
+    @GetMapping(value = "/titlesearch")
+    public ResponseEntity<List<Post>> findByTitle(@RequestParam(value = "text", defaultValue = "") String text) {
+        text = URL.decodeParam(text);
+        List<Post> posts = postService.findByTitle(text);
+        return ResponseEntity.ok().body(posts);
     }
 
     @PostMapping
@@ -59,7 +69,7 @@ public class PostController {
     }
 
     @GetMapping(value = "/{id}/comments")
-    public ResponseEntity<List<Comment>> findComments(@PathVariable String id) {
+    public ResponseEntity<List<CommentDTO>> findComments(@PathVariable String id) {
         Post post = postService.findById(id);
         return ResponseEntity.ok().body(post.getComments());
     }

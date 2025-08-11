@@ -1,11 +1,12 @@
 package com.juniorband.workshopmongo.entities.dtos;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.juniorband.workshopmongo.entities.Comment;
-import com.juniorband.workshopmongo.entities.Post;
-import com.juniorband.workshopmongo.entities.User;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 
 import java.time.Instant;
 import java.util.Objects;
@@ -17,9 +18,15 @@ public class CommentDTO {
 
     private String id;
     private String text;
+
     private AuthorDTO author;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
     private Instant date;
-    private Post post;
+
+    @JsonIgnore
+    @DBRef(lazy = true)
+    private PostDTO post;
 
     public CommentDTO(Comment comment) {
         this.id = comment.getId();

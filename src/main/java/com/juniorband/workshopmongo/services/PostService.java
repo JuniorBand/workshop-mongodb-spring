@@ -29,18 +29,16 @@ public class PostService {
         return post.orElseThrow(() -> new ObjectNotFoundException("Post not found with id: " + id));
     }
 
+    public List<Post> findByTitle(String title) {
+        try {
+            List<Post> posts = postRepository.searchTitle(title);
+            return posts;
+        } catch (ObjectNotFoundException e) {
+            throw new ObjectNotFoundException("No posts found with title containing: " + title);
+        }
+    }
+
     public Post insert(Post post) {
-        //        try {
-//            FuelDispenser newEntity = new FuelDispenser();
-//            if (fuelDispenserDTO.getName() != null) newEntity.setName(fuelDispenserDTO.getName());
-//            if (fuelDispenserDTO.getFuel() != null) {
-//                Fuel fuel = fuelService.findById(fuelDispenserDTO.getFuel());
-//                newEntity.setFuel(fuel);
-//            }
-//            return fuelDispenserRepository.save(newEntity);
-//        } catch (DataIntegrityViolationException e) {
-//            throw new DataBaseException(e.getMessage());
-//        }
         // Validate post and post before inserting the post
         User user = userService.findById(post.getAuthor().getId()); // Ensure the author exists
         user.getPosts().add(post);
@@ -69,5 +67,4 @@ public class PostService {
         existingPost.setDate(post.getDate());
         existingPost.setAuthor(post.getAuthor());
     }
-
 }
