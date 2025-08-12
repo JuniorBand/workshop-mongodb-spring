@@ -8,8 +8,12 @@ import com.juniorband.workshopmongo.services.exceptions.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+
+import static java.time.temporal.ChronoField.INSTANT_SECONDS;
+import static java.time.temporal.ChronoUnit.HOURS;
 
 @Service
 public class PostService {
@@ -44,6 +48,11 @@ public class PostService {
         user.getPosts().add(post);
         userService.update(user);
         return postRepository.insert(post);
+    }
+
+    public List<Post> fullSearch(String text, Instant startDate, Instant endDate) {
+        endDate = endDate.plus(24, HOURS); // Add one day to include the end date
+        return postRepository.fullSearch(text, startDate, endDate);
     }
 
     public void delete(String id) {

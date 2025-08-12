@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.time.Instant;
 import java.util.List;
 
 @RestController
@@ -34,13 +35,6 @@ public class PostController {
     public ResponseEntity<Post> findById(@PathVariable String id) {
             Post post = postService.findById(id);
         return ResponseEntity.ok().body(post);
-    }
-
-    @GetMapping(value = "/titlesearch")
-    public ResponseEntity<List<Post>> findByTitle(@RequestParam(value = "text", defaultValue = "") String text) {
-        text = URL.decodeParam(text);
-        List<Post> posts = postService.findByTitle(text);
-        return ResponseEntity.ok().body(posts);
     }
 
     @PostMapping
@@ -74,5 +68,24 @@ public class PostController {
         return ResponseEntity.ok().body(post.getComments());
     }
 
+
+    @GetMapping(value = "/title-search")
+    public ResponseEntity<List<Post>> findByTitle(@RequestParam(value = "text", defaultValue = "") String text) {
+        text = URL.decodeParam(text);
+        List<Post> posts = postService.findByTitle(text);
+        return ResponseEntity.ok().body(posts);
+    }
+
+    @GetMapping(value = "/full-search")
+    public ResponseEntity<List<Post>> fullSearch(
+            @RequestParam(value = "text", defaultValue = "") String text,
+            @RequestParam(value = "startDate", defaultValue = "") String startDate,
+            @RequestParam(value = "endDate", defaultValue = "") String endDate) {
+        text = URL.decodeParam(text);
+        Instant start = URL.convertDate(startDate, Instant.ofEpochSecond(0));
+        Instant end = URL.convertDate(endDate, Instant.now());
+        List<Post> posts = postService.fullSearch(text, start, end);
+        return ResponseEntity.ok().body(posts);
+    }
 
 }
